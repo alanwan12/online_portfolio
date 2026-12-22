@@ -70,7 +70,7 @@ export const portfolio = {
 
   // -- Tech Stack ----------------------------------------------------------
   techStackProse:
-    "I mostly write {{Python}} and {{JavaScript}}, with some {{Java}}, {{C++}} and {{Lua}}. For web projects I use {{Node.js}}, {{Socket.io}} and {{p5.js}}; for ML and vision I use {{PyTorch}}, {{ml5.js}} and {{OpenCV}}; for hardware I build on {{Raspberry Pi}} with breadboard and digital-electronics work. I'm currently studying LLM reasoning and retrieval-augmented generation.",
+    "I mostly write {{Python}} and {{JavaScript}}, with some {{Java}}, {{C++}} and {{Lua}}. For web projects I use {{Node.js}}, {{Socket.io}} and {{p5.js}}, plus {{FastAPI}}, {{React}} and {{TypeScript}} on the pickup app; for ML and vision I use {{PyTorch}}, {{ml5.js}} and {{OpenCV}}; for hardware I build on {{Raspberry Pi}} with breadboard and digital-electronics work. I'm currently studying LLM reasoning and retrieval-augmented generation.",
 
   techStackCategories: [
     {
@@ -79,7 +79,7 @@ export const portfolio = {
     },
     {
       category: "Web & Frameworks",
-      tools: ["Node.js", "Socket.io", "p5.js", "ml5.js"],
+      tools: ["Node.js", "Socket.io", "p5.js", "ml5.js", "FastAPI", "React", "TypeScript", "PostgreSQL"],
     },
     {
       category: "ML & Vision",
@@ -118,6 +118,42 @@ export const portfolio = {
             "Planning next (not yet taken): CS 32, CS 35L, CS 180, CS 111.",
           ],
           tech: ["Python", "C++"],
+        },
+        {
+          title: "Undergraduate Student Researcher, BruinSec Lab",
+          type: "Research (in progress)",
+          location: "Los Angeles, CA",
+          startDate: "Oct 2026",
+          endDate: "Present",
+          bullets: [
+            "Working under Professor Yuan Tian on a benchmark dataset and evaluation harness for measuring how well AI agent frameworks block dangerous commands.",
+            "Current phase: literature review and defining boundary criteria that separate benign operational commands from malicious payloads. The dataset, scoring metrics and sandbox experiments are planned, not yet done.",
+          ],
+          tech: ["Python"],
+        },
+        {
+          title: "Computational Team Member, Untitled Muon Research Group",
+          type: "Student research group (in progress)",
+          location: "Los Angeles, CA",
+          startDate: "2026",
+          endDate: "Present",
+          bullets: [
+            "Student-led group building a multiwire proportional chamber (MWPC) muon detector for muography.",
+            "On the computational team, working on AI/ML-powered simulations for the detector. Everything is still in progress.",
+          ],
+          tech: ["Python"],
+        },
+        {
+          title: "Internal Affairs Officer & Tech Consultant, ACM Cloud",
+          type: "Club",
+          location: "Los Angeles, CA",
+          startDate: "2026",
+          endDate: "Present",
+          bullets: [
+            "Internal affairs: set up and organize the Discord channels for each committee, restricted to that committee's members, and plan events, technical workshops and collaborative activities for the upcoming quarter.",
+            "Tech consultant: work with potential industry clients on consulting projects and the technical side of them.",
+          ],
+          tech: [],
         },
         {
           title: "Member, ACM AI & ACM ICPC",
@@ -260,6 +296,18 @@ export const portfolio = {
   // -- Projects --------------------------------------------------------------
   projects: [
     {
+      title: "UCLA Pickup Sports App",
+      tagline: "A web app for UCLA students to host and join pickup games, with team chat",
+      status: "In development",
+      context: "2026 / Team project with Jonathan (GitHub: JonathanS4)",
+      description: [
+        "A full-stack app built with my friend Jonathan: students sign in with a UCLA email, host or join pickup games, chat with the players in a game, and endorse each other. It is not deployed yet and has no real users.",
+        "My contributions: the host-token system that lets only a game's host edit or cancel it, the UCLA-only email signup with a six-digit verification code, password reset, rate limits and per-account limits, private game chat, and the test suite (about 190 backend tests plus browser end-to-end checks) and CI. I worked with an AI coding assistant on much of this implementation.",
+      ],
+      tech: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL"],
+      githubUrl: "https://github.com/JonathanS4/UCLApickupsportapp",
+    },
+    {
       title: "Bouncing Ball Simulator",
       tagline: "A seven-segment display circuit that animates two bouncing balls like a CRT screensaver",
       status: "Completed",
@@ -313,6 +361,7 @@ export const portfolio = {
         "A p5.js canvas client talks to a Node.js + Socket.io server, deployed on a Raspberry Pi as a persistent systemd service. A local group of about 20 users from my high school played it.",
       ],
       tech: ["p5.js", "Node.js", "Socket.io", "Raspberry Pi"],
+      githubUrl: "https://github.com/alanwan12/maori",
     },
     {
       title: "Turbo Tetris",
@@ -324,6 +373,7 @@ export const portfolio = {
         "The trained agent won 95% of the time. Testing showed it under-weighted hole avoidance, which is my next tuning step.",
       ],
       tech: ["JavaScript"],
+      githubUrl: "https://github.com/alanwan12/turbo-tetris",
     },
     {
       title: "EcoBin",
@@ -346,6 +396,7 @@ export const portfolio = {
         "Honest status: the face-mask version doesn't work yet, and some data and model files aren't in the repo.",
       ],
       tech: ["ml5.js", "p5.js", "JavaScript"],
+      githubUrl: "https://github.com/alanwan12/ml5-pixel-classifiers",
     },
     {
       title: "Algorithms & Art: Haunted Doors",
