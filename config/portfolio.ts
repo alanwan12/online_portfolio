@@ -70,12 +70,12 @@ export const portfolio = {
 
   // -- Tech Stack ----------------------------------------------------------
   techStackProse:
-    "I mostly write {{Python}} and {{JavaScript}}, with some {{Java}}, {{C++}} and {{Lua}}. For web projects I use {{Node.js}}, {{Socket.io}} and {{p5.js}}, plus {{FastAPI}}, {{React}} and {{TypeScript}} on the pickup app; for ML and vision I use {{PyTorch}}, {{ml5.js}} and {{OpenCV}}; for hardware I build on {{Raspberry Pi}} with breadboard and digital-electronics work. I'm currently studying LLM reasoning and retrieval-augmented generation.",
+    "I mostly write {{Python}} and {{JavaScript}}, with some {{Java}}, {{C++}} and {{Lua}}. For web projects I use {{Node.js}}, {{Socket.io}} and {{p5.js}}, plus {{FastAPI}}, {{React}} and {{TypeScript}} on the pickup app; for ML and vision I use {{PyTorch}}, {{ml5.js}} and {{OpenCV}}; for hardware I build on {{Raspberry Pi}} with breadboard and digital-electronics work. I also do backtesting and time-series work in Python, speak intermediate Mandarin and Spanish, and I'm currently studying LLM reasoning and retrieval-augmented generation.",
 
   techStackCategories: [
     {
       category: "Programming",
-      tools: ["Python", "JavaScript", "Java", "C++", "Lua", "HTML", "CSS"],
+      tools: ["Python", "JavaScript", "Java", "C++", "Lua", "Bash", "HTML", "CSS"],
     },
     {
       category: "Web & Frameworks",
@@ -83,7 +83,7 @@ export const portfolio = {
     },
     {
       category: "ML & Vision",
-      tools: ["PyTorch", "OpenCV", "ml5.js"],
+      tools: ["PyTorch", "OpenCV", "ml5.js", "NumPy", "pandas", "Matplotlib", "Jupyter"],
     },
     {
       category: "Hardware & Electronics",
@@ -127,7 +127,8 @@ export const portfolio = {
           endDate: "Present",
           bullets: [
             "Working under Professor Yuan Tian on a benchmark dataset and evaluation harness for measuring how well AI agent frameworks block dangerous commands.",
-            "Current phase: literature review and defining boundary criteria that separate benign operational commands from malicious payloads. The dataset, scoring metrics and sandbox experiments are planned, not yet done.",
+            "Current phase (in progress): a literature review on command filtering, LLM guardrails and agent execution safety, used to build a threat taxonomy and boundary criteria that separate benign operational commands from malicious payloads.",
+            "Planned through Feb 2027, not yet done: a benchmark dataset of paired benign and malicious commands, obfuscated attacks and prompt injections; scoring with Block Rate, False Positive Rate and Bypass Success Rate; runs in an isolated sandbox across agent frameworks; and the research paper.",
           ],
           tech: ["Python"],
         },
@@ -139,7 +140,8 @@ export const portfolio = {
           endDate: "Present",
           bullets: [
             "Student-led group building a multiwire proportional chamber (MWPC) muon detector for muography.",
-            "On the computational team, working on AI/ML-powered simulations for the detector. Everything is still in progress.",
+            "The project is in its planning and literature-review phase, ahead of hardware construction.",
+            "On the computational team, working on AI/ML-powered simulations to support the detector's design (work in progress).",
           ],
           tech: ["Python"],
         },
@@ -151,17 +153,17 @@ export const portfolio = {
           endDate: "Present",
           bullets: [
             "Internal affairs: set up and organize the Discord channels for each committee, restricted to that committee's members, and plan events, technical workshops and collaborative activities for the upcoming quarter.",
-            "Tech consultant: work with potential industry clients on consulting projects and the technical side of them.",
+            "Tech consultant: partner with prospective industry clients (Wandr Health, Venu AI) to plan consulting projects and build technical solutions for them.",
           ],
           tech: [],
         },
         {
-          title: "Member, ACM AI & ACM ICPC",
+          title: "Member, ACM AI, ACM ICPC & ACM Cyber",
           type: "Clubs",
           location: "Los Angeles, CA",
           startDate: "2026",
           endDate: "Present",
-          bullets: ["Currently a member of ACM AI and ACM ICPC."],
+          bullets: ["Currently a member of ACM AI, ACM ICPC and ACM Cyber."],
           tech: [],
         },
         {
@@ -170,7 +172,7 @@ export const portfolio = {
           location: "Los Angeles, CA",
           startDate: "2026",
           endDate: "Present",
-          bullets: ["Part of the Bruin Software Engineering Fellowship program."],
+          bullets: ["Quant Track Fellow, with track lectures, speaker sessions and projects. See the Quant Algorithm project."],
           tech: [],
         },
       ],
@@ -264,7 +266,7 @@ export const portfolio = {
           startDate: "2024",
           endDate: "2025",
           bullets: [
-            "Helped manage a chapter of a nonprofit that uses art to support children facing serious illness: coordinated meetings, recruited and scheduled volunteer members, and sourced art supplies on a chapter budget.",
+            "Helped manage a chapter of a nonprofit that uses art to support children facing serious illness: coordinated meetings, recruited around 30 volunteers, and sourced art supplies on a chapter budget.",
             "Organized and led hospital deliveries of handmade holiday cards as the main point of contact with the partner hospital's child-life staff.",
           ],
           tech: [],
@@ -306,6 +308,17 @@ export const portfolio = {
       ],
       tech: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL"],
       githubUrl: "https://github.com/JonathanS4/UCLApickupsportapp",
+    },
+    {
+      title: "Quant Algorithm",
+      tagline: "A long-only, volatility-targeted trend-following trading strategy",
+      status: "Completed",
+      context: "Fall 2026 / Bruin Software Engineering Fellowship, Quant Track",
+      description: [
+        "Written in Python (numpy, pandas): a multi-horizon trend signal, inverse-volatility position sizing, a 10% portfolio volatility target, a 20-day holding cap and a 5 bp per-side cost model, with no look-ahead bias.",
+        "Stress-tested with train/validation splits, rolling 3-year windows and 2-3x cost scenarios, then evaluated out-of-sample on 3 years of unseen data against 8 other participants on Sharpe, CAGR and max drawdown.",
+      ],
+      tech: ["Python", "NumPy", "pandas"],
     },
     {
       title: "Bouncing Ball Simulator",
