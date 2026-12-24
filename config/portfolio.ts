@@ -50,12 +50,12 @@ export const portfolio = {
 
   // -- Bio -----------------------------------------------------------------
   bio: [
-  "I'm **Alan Wan**, a **Computer Science & Engineering student at UCLA** in **Los Angeles, CA**. I got into building things through **video games**, and I've never really stopped asking how the pieces of a system fit together, whether that's code, a circuit or a team.",
-  "I like working where **software meets hardware**: writing Python, JavaScript, Java and C++, teaching small models to recognize patterns, and then getting a servo, a sensor or a laser-cut part to do what the code says. Seeing logic move something in the real world is still my favorite feeling in engineering.",
-  "The idea I come back to most is **bridge-building**: between abstract logic and real human needs, and between people who see a problem differently. I grew up as the family translator and helper, and I've learned that the best solutions start with listening. When I disagree with a teammate, I'd rather build a quick test we can both look at than argue opinions.",
-  "I'm not the loudest person in the room. I believe in **showing up every day** and caring more about the process than the result. Sprinting and **pole vaulting** taught me that, and when a hamstring injury sidelined me I switched to filming technique and coaching younger vaulters instead. My parents' favorite saying fits: ‘dripping water can penetrate a stone’.",
-  "Outside of class I'm a night owl who reads **manga** and classic literature, writes **short stories and poetry**, plays **piano**, and plays **chess** and strategy games, where I'm usually the one calling the plan. I'm also the family's summer cook (French toast is my specialty), and I like quiet time to think things through.",
-],
+    "I'm **Alan Wan**, a **Computer Science & Engineering student at UCLA** in **Los Angeles, CA**. I started building things because of **video games**, and I still ask how the pieces of a system fit together, whether that system is code, a circuit or a team.",
+    "I like working where **software meets hardware**. I write Python, JavaScript, Java and C++, train small models to recognize patterns, and then get a servo, a sensor or a laser-cut part to do what the code says. Watching logic move something in the real world is still my favorite part of engineering.",
+    "The idea I return to most is **bridge-building**: between abstract logic and real human needs, and between people who see a problem differently. I grew up as my family's translator and helper, and I learned that the best solutions start with listening. When I disagree with a teammate, I would rather build a quick test we can both look at than argue opinions.",
+    "I'm not the loudest person in the room. I believe in **showing up every day** and care more about the process than the result. Sprinting and **pole vaulting** taught me that. When a hamstring injury sidelined me, I started filming technique and coaching younger vaulters instead. My parents' favorite saying fits: \u2018dripping water can penetrate a stone\u2019.",
+    "Outside of class, I'm a night owl who reads **manga** and classic literature, writes **short stories and poetry**, plays **piano**, and plays **chess** and strategy games, where I'm usually the one making the plan. I'm also the family's summer cook, and I value quiet time to think things through.",
+  ],
 
   // Call to action shown after the bio (the buttons below it link to Projects and Email)
   cta: "I'm looking for software engineering and applied AI/ML roles. Have a look at my projects, or get in touch.",
