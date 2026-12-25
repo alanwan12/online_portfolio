@@ -1,26 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
-export function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+function subscribe(onChange: () => void) {
+  // The anti-flash script in layout.tsx sets the class before React runs, so
+  // read it from the document instead of mirroring it in state.
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    // Sync state with what the anti-flash script already applied
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+const isDark = () => document.documentElement.classList.contains("dark");
+
+export function ThemeToggle() {
+  const dark = useSyncExternalStore(subscribe, isDark, () => true);
 
   const toggle = () => {
     const next = !dark;
-    setDark(next);
-    if (next) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {}
   };
 
   return (
