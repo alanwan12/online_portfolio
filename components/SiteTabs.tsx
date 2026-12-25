@@ -40,6 +40,20 @@ export function SiteTabs() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  // Arrow keys / Home / End move between tabs, as the WAI-ARIA tabs pattern expects.
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const last = TABS.length - 1;
+    let next = -1;
+    if (e.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (e.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = last;
+    if (next < 0) return;
+    e.preventDefault();
+    select(TABS[next].id);
+    document.getElementById(`tab-${TABS[next].id}`)?.focus();
+  };
+
   const select = (id: TabId) => {
     setActive(id);
     window.history.replaceState(null, "", `#${id}`);
@@ -54,7 +68,7 @@ export function SiteTabs() {
           aria-label="Sections"
           className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]"
         >
-          {TABS.map((t) => {
+          {TABS.map((t, index) => {
             const on = active === t.id;
             return (
               <button
@@ -63,9 +77,11 @@ export function SiteTabs() {
                 type="button"
                 id={`tab-${t.id}`}
                 aria-selected={on}
+                tabIndex={on ? 0 : -1}
+                onKeyDown={(e) => onKeyDown(e, index)}
                 aria-controls={`panel-${t.id}`}
                 onClick={() => select(t.id)}
-                className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                className={`shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] px-4 py-1.5 text-sm font-medium transition-colors ${
                   on
                     ? "bg-black text-white dark:bg-white dark:text-black"
                     : "text-[#666] hover:bg-[#f0f0f0] hover:text-black dark:text-[#888] dark:hover:bg-[#1a1a1a] dark:hover:text-white"
@@ -78,7 +94,7 @@ export function SiteTabs() {
         </div>
       </div>
 
-      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="[&>section:first-child]:border-t-0">
+      <div role="tabpanel" tabIndex={0} id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="[&>section:first-child]:border-t-0">
         {active === "about" && (
           <>
             <Bio />
