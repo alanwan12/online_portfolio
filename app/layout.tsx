@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { portfolio } from "@/config/portfolio";
@@ -12,11 +12,30 @@ const figtree = localFont({
   display: "swap",
 });
 
+const description =
+  "Alan Wan is a Computer Science & Engineering student at UCLA who builds across software and hardware, from a multiplayer web game and self-playing game AI to autonomous robots, and is currently starting research on AI agent guardrails.";
+
 export const metadata: Metadata = {
   title: `${portfolio.name} | Computer Science & Engineering`,
-  description: portfolio.bio[0]
-    .replace(/\*\*(.*?)\*\*/g, "$1")
-    .replace(/\[\[(.*?)\]\]/g, "$1"),
+  description,
+  authors: [{ name: portfolio.name, url: portfolio.social.github }],
+  openGraph: {
+    title: `${portfolio.name} | Computer Science & Engineering`,
+    description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${portfolio.name} | Computer Science & Engineering`,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111010" },
+  ],
 };
 
 export default function RootLayout({
