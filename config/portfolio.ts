@@ -378,12 +378,12 @@ export const portfolio = {
     },
     {
       title: "Turbo Tetris",
-      tagline: "Tetris built from scratch, with a Train mode that teaches itself to play",
+      tagline: "Tetris built from scratch, with a Train mode that plays by itself",
       status: "Playable",
       context: "Independent project",
       description: [
-        "A JavaScript Tetris clone on an HTML canvas with levels, save/restore state and sound options. Train mode uses a genetic algorithm: a population of 50 agents evolved against six hand-crafted board-evaluation weights (mutation rate 0.05), saved to localStorage so the best agent can play on its own.",
-        "The trained agent won 95% of the time. Testing showed it under-weighted hole avoidance, which is my next tuning step.",
+        "A JavaScript Tetris clone on an HTML canvas with levels, a landing-spot outline and sound options. Train mode plays on its own: for each piece it tries every rotation and position, scores each result on lines cleared, height, holes and surface roughness with hand-set weights, and plays the best one.",
+        "Honest status: nothing is learned while it plays. I started a genetic algorithm (population of 50, six weights, mutation rate 0.05) but it isn't switched on, and the Save and Restore buttons don't work yet. The sound files aren't in the repo.",
       ],
       tech: ["JavaScript"],
       githubUrl: "https://github.com/alanwan12/turbo-tetris",
