@@ -382,8 +382,8 @@ export const portfolio = {
       status: "Playable",
       context: "Independent project",
       description: [
-        "A JavaScript Tetris clone on an HTML canvas with levels, a landing-spot outline and sound options. Train mode plays on its own: for each piece it tries every rotation and position, scores each result on lines cleared, height, holes and surface roughness with hand-set weights, and plays the best one.",
-        "Honest status: nothing is learned while it plays. I started a genetic algorithm (population of 50, six weights, mutation rate 0.05) but it isn't switched on, and the Save and Restore buttons don't work yet. The sound files aren't in the repo.",
+        "A JavaScript Tetris clone on an HTML canvas with levels, a landing-spot outline, a save/restore snapshot and sound options. Train mode plays on its own: for each piece it tries every rotation and position, scores each result on lines cleared, height, holes and surface roughness with hand-set weights, and plays the best one.",
+        "Honest status: nothing is learned while it plays. I started a genetic algorithm (population of 50, six weights, mutation rate 0.05) but it isn't switched on. Save and Restore keep one in-memory snapshot. The sound files aren't in the repo, so it runs silent.",
       ],
       tech: ["JavaScript"],
       githubUrl: "https://github.com/alanwan12/turbo-tetris",
